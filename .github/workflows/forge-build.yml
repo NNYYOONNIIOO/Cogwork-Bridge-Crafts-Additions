@@ -40,7 +40,21 @@ jobs:
             libs/*.jar
 
       - name: Build, test and verify the reobfuscated Forge JAR
-        run: ./gradlew --no-daemon --console=plain --stacktrace clean build
+        shell: bash
+        run: |
+          if ! ./gradlew --no-daemon --console=plain --stacktrace clean build 2>&1 | tee "$RUNNER_TEMP/gradle.log"; then
+            # Put the Gradle failure summary on the commit check, not just in the raw log.
+            awk '
+              /^\* What went wrong:/ { detail = 1; next }
+              /^\* (Try|Exception is):/ { detail = 0 }
+              (detail && NF) || /\.java:[0-9]+: error:| > .* FAILED$|^Caused by:/ {
+                gsub(/%/, "%25"); gsub(/\r/, "%0D")
+                if (++n <= 20) message = message substr($0, 1, 600) "%0A"
+              }
+              END { if (message) print "::error title=Gradle build failed::" message }
+            ' "$RUNNER_TEMP/gradle.log"
+            exit 1
+          fi
 
       - name: Generate SHA-256 checksum
         shell: bash
