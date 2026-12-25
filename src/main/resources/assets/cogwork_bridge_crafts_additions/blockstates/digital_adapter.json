@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "facing=down,powered=false": {
+      "model": "cogwork_bridge_crafts_additions:digital_adapter/block"
+    },
+    "facing=down,powered=true": {
+      "model": "cogwork_bridge_crafts_additions:digital_adapter/block"
+    },
+    "facing=up,powered=false": {
+      "model": "cogwork_bridge_crafts_additions:digital_adapter/block"
+    },
+    "facing=up,powered=true": {
+      "model": "cogwork_bridge_crafts_additions:digital_adapter/block"
+    },
+    "facing=north,powered=false": {
+      "model": "cogwork_bridge_crafts_additions:digital_adapter/block"
+    },
+    "facing=north,powered=true": {
+      "model": "cogwork_bridge_crafts_additions:digital_adapter/block"
+    },
+    "facing=south,powered=false": {
+      "model": "cogwork_bridge_crafts_additions:digital_adapter/block"
+    },
+    "facing=south,powered=true": {
+      "model": "cogwork_bridge_crafts_additions:digital_adapter/block"
+    },
+    "facing=west,powered=false": {
+      "model": "cogwork_bridge_crafts_additions:digital_adapter/block"
+    },
+    "facing=west,powered=true": {
+      "model": "cogwork_bridge_crafts_additions:digital_adapter/block"
+    },
+    "facing=east,powered=false": {
+      "model": "cogwork_bridge_crafts_additions:digital_adapter/block"
+    },
+    "facing=east,powered=true": {
+      "model": "cogwork_bridge_crafts_additions:digital_adapter/block"
+    }
+  }
+}

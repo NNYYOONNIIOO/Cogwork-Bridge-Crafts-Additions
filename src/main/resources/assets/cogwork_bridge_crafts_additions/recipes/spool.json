@@ -1,0 +1,22 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "P",
+    "R",
+    "P"
+  ],
+  "key": {
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateIron"
+    },
+    "R": {
+      "type": "forge:ore_dict",
+      "ore": "rodIron"
+    }
+  },
+  "result": {
+    "item": "cogwork_bridge_crafts_additions:spool",
+    "count": 24
+  }
+}

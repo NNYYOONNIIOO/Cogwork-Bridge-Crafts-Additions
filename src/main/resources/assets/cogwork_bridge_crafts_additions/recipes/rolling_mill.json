@@ -1,0 +1,27 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "PSP",
+    "ASA",
+    "ACA"
+  ],
+  "key": {
+    "A": {
+      "item": "cogworkbridge:andesite_alloy"
+    },
+    "C": {
+      "item": "cogworkbridge:andesite_casing"
+    },
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plateIron"
+    },
+    "S": {
+      "item": "cogworkbridge:shaft"
+    }
+  },
+  "result": {
+    "item": "cogwork_bridge_crafts_additions:rolling_mill",
+    "count": 1
+  }
+}

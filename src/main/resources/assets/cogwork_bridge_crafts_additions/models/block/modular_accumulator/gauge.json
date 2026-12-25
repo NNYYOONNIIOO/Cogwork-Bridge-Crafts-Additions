@@ -1,0 +1,139 @@
+{
+  "textures": {
+    "1": "cogwork_bridge_crafts_additions:block/modular_accumulator/gauge",
+    "particle": "cogwork_bridge_crafts_additions:block/modular_accumulator/gauge"
+  },
+  "elements": [
+    {
+      "from": [
+        15.5,
+        5.2,
+        7.5
+      ],
+      "to": [
+        16.5,
+        6.3,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            11,
+            2,
+            12
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            1,
+            11,
+            2,
+            12
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            1,
+            11,
+            2,
+            12
+          ],
+          "texture": "#1"
+        },
+        "west": {
+          "uv": [
+            1,
+            11,
+            2,
+            12
+          ],
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            1,
+            11,
+            2,
+            12
+          ],
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            1,
+            11,
+            2,
+            12
+          ],
+          "texture": "#1"
+        }
+      }
+    },
+    {
+      "from": [
+        14,
+        3.05,
+        3.05
+      ],
+      "to": [
+        15.95,
+        10.95,
+        12.95
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11,
+            0,
+            13,
+            8
+          ],
+          "texture": "#1"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            10,
+            8
+          ],
+          "texture": "#1"
+        },
+        "south": {
+          "uv": [
+            11,
+            0,
+            13,
+            8
+          ],
+          "rotation": 180,
+          "texture": "#1"
+        },
+        "up": {
+          "uv": [
+            11,
+            0,
+            13,
+            10
+          ],
+          "rotation": 180,
+          "texture": "#1"
+        },
+        "down": {
+          "uv": [
+            11,
+            0,
+            13,
+            10
+          ],
+          "rotation": 180,
+          "texture": "#1"
+        }
+      }
+    }
+  ],
+  "parent": "minecraft:block/block"
+}

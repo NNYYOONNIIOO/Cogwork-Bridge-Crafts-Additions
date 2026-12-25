@@ -1,0 +1,25 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "C",
+    "Z",
+    "T"
+  ],
+  "key": {
+    "C": {
+      "type": "forge:ore_dict",
+      "ore": "plateCopper"
+    },
+    "T": {
+      "item": "minecraft:redstone_torch"
+    },
+    "Z": {
+      "type": "forge:ore_dict",
+      "ore": "plateZinc"
+    }
+  },
+  "result": {
+    "item": "cogwork_bridge_crafts_additions:capacitor",
+    "count": 1
+  }
+}

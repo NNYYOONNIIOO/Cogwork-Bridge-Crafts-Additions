@@ -1,0 +1,172 @@
+{
+  "variants": {
+    "facing=down,mode=0,powered=false": {
+      "model": "cogwork_bridge_crafts_additions:connector/large/none",
+      "x": 180,
+      "y": 90
+    },
+    "facing=down,mode=0,powered=true": {
+      "model": "cogwork_bridge_crafts_additions:connector/large/none",
+      "x": 180,
+      "y": 90
+    },
+    "facing=down,mode=1,powered=false": {
+      "model": "cogwork_bridge_crafts_additions:connector/large/pull",
+      "x": 180,
+      "y": 90
+    },
+    "facing=down,mode=1,powered=true": {
+      "model": "cogwork_bridge_crafts_additions:connector/large/pull",
+      "x": 180,
+      "y": 90
+    },
+    "facing=down,mode=2,powered=false": {
+      "model": "cogwork_bridge_crafts_additions:connector/large/push",
+      "x": 180,
+      "y": 90
+    },
+    "facing=down,mode=2,powered=true": {
+      "model": "cogwork_bridge_crafts_additions:connector/large/push",
+      "x": 180,
+      "y": 90
+    },
+    "facing=up,mode=0,powered=false": {
+      "model": "cogwork_bridge_crafts_additions:connector/large/none",
+      "y": 90
+    },
+    "facing=up,mode=0,powered=true": {
+      "model": "cogwork_bridge_crafts_additions:connector/large/none",
+      "y": 90
+    },
+    "facing=up,mode=1,powered=false": {
+      "model": "cogwork_bridge_crafts_additions:connector/large/pull",
+      "y": 90
+    },
+    "facing=up,mode=1,powered=true": {
+      "model": "cogwork_bridge_crafts_additions:connector/large/pull",
+      "y": 90
+    },
+    "facing=up,mode=2,powered=false": {
+      "model": "cogwork_bridge_crafts_additions:connector/large/push",
+      "y": 90
+    },
+    "facing=up,mode=2,powered=true": {
+      "model": "cogwork_bridge_crafts_additions:connector/large/push",
+      "y": 90
+    },
+    "facing=north,mode=0,powered=false": {
+      "model": "cogwork_bridge_crafts_additions:connector/large/none",
+      "x": 90
+    },
+    "facing=north,mode=0,powered=true": {
+      "model": "cogwork_bridge_crafts_additions:connector/large/none",
+      "x": 90
+    },
+    "facing=north,mode=1,powered=false": {
+      "model": "cogwork_bridge_crafts_additions:connector/large/pull",
+      "x": 90
+    },
+    "facing=north,mode=1,powered=true": {
+      "model": "cogwork_bridge_crafts_additions:connector/large/pull",
+      "x": 90
+    },
+    "facing=north,mode=2,powered=false": {
+      "model": "cogwork_bridge_crafts_additions:connector/large/push",
+      "x": 90
+    },
+    "facing=north,mode=2,powered=true": {
+      "model": "cogwork_bridge_crafts_additions:connector/large/push",
+      "x": 90
+    },
+    "facing=south,mode=0,powered=false": {
+      "model": "cogwork_bridge_crafts_additions:connector/large/none",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,mode=0,powered=true": {
+      "model": "cogwork_bridge_crafts_additions:connector/large/none",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,mode=1,powered=false": {
+      "model": "cogwork_bridge_crafts_additions:connector/large/pull",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,mode=1,powered=true": {
+      "model": "cogwork_bridge_crafts_additions:connector/large/pull",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,mode=2,powered=false": {
+      "model": "cogwork_bridge_crafts_additions:connector/large/push",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,mode=2,powered=true": {
+      "model": "cogwork_bridge_crafts_additions:connector/large/push",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west,mode=0,powered=false": {
+      "model": "cogwork_bridge_crafts_additions:connector/large/none",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,mode=0,powered=true": {
+      "model": "cogwork_bridge_crafts_additions:connector/large/none",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,mode=1,powered=false": {
+      "model": "cogwork_bridge_crafts_additions:connector/large/pull",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,mode=1,powered=true": {
+      "model": "cogwork_bridge_crafts_additions:connector/large/pull",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,mode=2,powered=false": {
+      "model": "cogwork_bridge_crafts_additions:connector/large/push",
+      "x": 90,
+      "y": 270
+    },
+    "facing=west,mode=2,powered=true": {
+      "model": "cogwork_bridge_crafts_additions:connector/large/push",
+      "x": 90,
+      "y": 270
+    },
+    "facing=east,mode=0,powered=false": {
+      "model": "cogwork_bridge_crafts_additions:connector/large/none",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,mode=0,powered=true": {
+      "model": "cogwork_bridge_crafts_additions:connector/large/none",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,mode=1,powered=false": {
+      "model": "cogwork_bridge_crafts_additions:connector/large/pull",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,mode=1,powered=true": {
+      "model": "cogwork_bridge_crafts_additions:connector/large/pull",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,mode=2,powered=false": {
+      "model": "cogwork_bridge_crafts_additions:connector/large/push",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,mode=2,powered=true": {
+      "model": "cogwork_bridge_crafts_additions:connector/large/push",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "electric_motor_buzz": {
+    "sounds": [
+      "cogwork_bridge_crafts_additions:electric_motor_buzz"
+    ]
+  },
+  "tesla_coil": {
+    "sounds": [
+      "cogwork_bridge_crafts_additions:tesla_coil"
+    ]
+  },
+  "electric_charge": {
+    "sounds": [
+      "cogwork_bridge_crafts_additions:electric_charge"
+    ]
+  },
+  "loud_zap": {
+    "subtitle": "cogwork_bridge_crafts_additions.subtitle.loud_zap",
+    "sounds": [
+      "cogwork_bridge_crafts_additions:loud_zap_1",
+      "cogwork_bridge_crafts_additions:loud_zap_2",
+      "cogwork_bridge_crafts_additions:loud_zap_3"
+    ]
+  },
+  "little_zap": {
+    "subtitle": "cogwork_bridge_crafts_additions.subtitle.little_zap",
+    "sounds": [
+      "cogwork_bridge_crafts_additions:little_zap_1",
+      "cogwork_bridge_crafts_additions:little_zap_2",
+      "cogwork_bridge_crafts_additions:little_zap_3"
+    ]
+  }
+}

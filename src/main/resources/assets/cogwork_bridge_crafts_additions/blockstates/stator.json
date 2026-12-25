@@ -1,0 +1,92 @@
+{
+  "variants": {
+    "axis=x,ring=0": {
+      "model": "cogwork_bridge_crafts_additions:stator/block_side",
+      "y": 90
+    },
+    "axis=x,ring=1": {
+      "model": "cogwork_bridge_crafts_additions:stator/block_corner",
+      "y": 90
+    },
+    "axis=x,ring=2": {
+      "model": "cogwork_bridge_crafts_additions:stator/block_side_r90",
+      "y": 90
+    },
+    "axis=x,ring=3": {
+      "model": "cogwork_bridge_crafts_additions:stator/block_corner_r90",
+      "y": 90
+    },
+    "axis=x,ring=4": {
+      "model": "cogwork_bridge_crafts_additions:stator/block_side_r180",
+      "y": 90
+    },
+    "axis=x,ring=5": {
+      "model": "cogwork_bridge_crafts_additions:stator/block_corner_r180",
+      "y": 90
+    },
+    "axis=x,ring=6": {
+      "model": "cogwork_bridge_crafts_additions:stator/block_side_r270",
+      "y": 90
+    },
+    "axis=x,ring=7": {
+      "model": "cogwork_bridge_crafts_additions:stator/block_corner_r270",
+      "y": 90
+    },
+    "axis=y,ring=0": {
+      "model": "cogwork_bridge_crafts_additions:stator/block_side",
+      "x": 90
+    },
+    "axis=y,ring=1": {
+      "model": "cogwork_bridge_crafts_additions:stator/block_corner",
+      "x": 90
+    },
+    "axis=y,ring=2": {
+      "model": "cogwork_bridge_crafts_additions:stator/block_side_r90",
+      "x": 90
+    },
+    "axis=y,ring=3": {
+      "model": "cogwork_bridge_crafts_additions:stator/block_corner_r90",
+      "x": 90
+    },
+    "axis=y,ring=4": {
+      "model": "cogwork_bridge_crafts_additions:stator/block_side_r180",
+      "x": 90
+    },
+    "axis=y,ring=5": {
+      "model": "cogwork_bridge_crafts_additions:stator/block_corner_r180",
+      "x": 90
+    },
+    "axis=y,ring=6": {
+      "model": "cogwork_bridge_crafts_additions:stator/block_side_r270",
+      "x": 90
+    },
+    "axis=y,ring=7": {
+      "model": "cogwork_bridge_crafts_additions:stator/block_corner_r270",
+      "x": 90
+    },
+    "axis=z,ring=0": {
+      "model": "cogwork_bridge_crafts_additions:stator/block_side"
+    },
+    "axis=z,ring=1": {
+      "model": "cogwork_bridge_crafts_additions:stator/block_corner"
+    },
+    "axis=z,ring=2": {
+      "model": "cogwork_bridge_crafts_additions:stator/block_side_r90"
+    },
+    "axis=z,ring=3": {
+      "model": "cogwork_bridge_crafts_additions:stator/block_corner_r90"
+    },
+    "axis=z,ring=4": {
+      "model": "cogwork_bridge_crafts_additions:stator/block_side_r180"
+    },
+    "axis=z,ring=5": {
+      "model": "cogwork_bridge_crafts_additions:stator/block_corner_r180"
+    },
+    "axis=z,ring=6": {
+      "model": "cogwork_bridge_crafts_additions:stator/block_side_r270"
+    },
+    "axis=z,ring=7": {
+      "model": "cogwork_bridge_crafts_additions:stator/block_corner_r270"
+    }
+  }
+}

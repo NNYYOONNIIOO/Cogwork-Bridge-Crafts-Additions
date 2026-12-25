@@ -1,0 +1,17 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "cogwork_bridge_crafts_additions:electrum_nugget"
+    }
+  },
+  "result": {
+    "item": "cogwork_bridge_crafts_additions:electrum_ingot",
+    "count": 1
+  }
+}

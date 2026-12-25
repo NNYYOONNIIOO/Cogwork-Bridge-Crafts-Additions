@@ -1,0 +1,12 @@
+{
+  "type": "forge:ore_shapeless",
+  "ingredients": [
+    {
+      "item": "cogwork_bridge_crafts_additions:electrum_ingot"
+    }
+  ],
+  "result": {
+    "item": "cogwork_bridge_crafts_additions:electrum_nugget",
+    "count": 9
+  }
+}

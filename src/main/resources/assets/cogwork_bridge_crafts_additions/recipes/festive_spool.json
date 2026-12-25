@@ -1,0 +1,19 @@
+{
+  "type": "forge:ore_shapeless",
+  "ingredients": [
+    {
+      "item": "cogwork_bridge_crafts_additions:copper_spool"
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "dustRedstone"
+    },
+    {
+      "item": "cogwork_bridge_crafts_additions:biomass"
+    }
+  ],
+  "result": {
+    "item": "cogwork_bridge_crafts_additions:festive_spool",
+    "count": 1
+  }
+}

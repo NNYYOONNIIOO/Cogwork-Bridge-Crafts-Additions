@@ -1,0 +1,120 @@
+buildscript {
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net/' }
+        mavenCentral()
+    }
+    dependencies { classpath 'net.minecraftforge.gradle:ForgeGradle:3.0.197' }
+}
+apply plugin: 'net.minecraftforge.gradle'
+apply plugin: 'eclipse'
+
+group = 'com.cogwork.additions'
+version = '0.1.2-alpha'
+archivesBaseName = 'cogwork-bridge-crafts-additions-1.12.2'
+sourceCompatibility = targetCompatibility = JavaVersion.VERSION_1_8
+minecraft {
+    mappings channel: 'stable', version: '39-1.12'
+    runs {
+        client { workingDirectory project.file('run/client') }
+        server { workingDirectory project.file('run/server') }
+    }
+}
+// FG3's remapper cannot write the duplicate META-INF entries in 4.1.20.718.
+// Stage a development-only archive; leave the supplied release file untouched.
+def ctVersion = '1.12-4.1.20.718'
+def ctJar = file("libs/CraftTweaker2-${ctVersion}.jar")
+if (!ctJar.isFile()) throw new GradleException("Missing ${ctJar.name}; see libs/README.md")
+def ctHash = java.security.MessageDigest.getInstance('SHA-256').digest(ctJar.bytes).encodeHex()
+def ctDir = file(".gradle/ct-dev/${ctHash}")
+def ctDev = new File(ctDir, "ct-dev-${ctVersion}.jar")
+if (!ctDev.isFile()) {
+    ctDir.mkdirs()
+    ant.zip(destfile: ctDev, duplicate: 'preserve') {
+        zipfileset(src: ctJar, excludes: 'META-INF/fml_cache_*.json')
+    }
+}
+repositories {
+    flatDir { dirs 'libs', ctDir }
+    mavenCentral()
+    maven {
+        url = 'https://cursemaven.com'
+        content {
+            includeGroup 'curse.maven'
+            // CurseMaven also answers requests with FG's synthetic suffix, but
+            // returns the SRG jar. Let ForgeGradle build the mapped JEI artifact.
+            excludeVersionByRegex 'curse[.]maven', 'jei-238222', '.*_mapped_.*'
+        }
+    }
+}
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.12.2-14.23.5.2864'
+    implementation fg.deobf('com.cogwork:cogworkbridge-forge:0.1.0-alpha')
+    implementation fg.deobf("curse.maven:jei-238222:9728557")
+    // The local 1.12 binary includes ZenScript and the CraftTweaker API.
+    implementation fg.deobf("local:ct-dev:${ctVersion}")
+    testRuntimeOnly fg.deobf('curse.maven:farmers-future-delight-1637097:9594118')
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.3'
+}
+tasks.withType(JavaCompile) { options.encoding = 'UTF-8' }
+test {
+    useJUnitPlatform()
+}
+processResources {
+    from('LICENSE') { into 'META-INF' }
+}
+jar {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+    manifest { attributes('Implementation-Title': 'Cogwork Bridge Crafts & Additions', 'Implementation-Version': project.version) }
+    finalizedBy 'reobfJar'
+}
+
+// Inspect the actual SRG release, never the development or dependency JARs.
+task verifyRelease(dependsOn: 'reobfJar') {
+    group = 'verification'
+    description = 'Verify Java 8 bytecode, SRG names, metadata and resource isolation.'
+    doLast {
+        def id = 'cogwork_bridge_crafts_additions'
+        def base = 'com/cogwork/additions/'
+        new java.util.zip.ZipFile(jar.archivePath).withCloseable { zip ->
+            def read = { path ->
+                def entry = zip.getEntry(path)
+                if (!entry) throw new GradleException("Missing release entry: $path")
+                return zip.getInputStream(entry).withCloseable { it.bytes }
+            }
+            def metadata = new groovy.json.JsonSlurper().parseText(new String(read('mcmod.info'), 'UTF-8'))[0]
+            assert metadata.modid == id && metadata.version == project.version
+            assert metadata.name == 'Cogwork Bridge Crafts & Additions' && metadata.mcversion == '1.12.2'
+            assert java.util.Arrays.equals(read('META-INF/LICENSE'), file('LICENSE').bytes)
+            assert new String(read(base+'Control.class'), 'ISO-8859-1').contains('cog_craft_add')
+            assert new String(read(base+'DriveTile.class'), 'ISO-8859-1').contains('func_73660_a')
+            assert new String(read(base+'JeiPlugin.class'), 'ISO-8859-1').contains('Lmezz/jei/api/JEIPlugin;')
+            for (machine in ['RollingMill', 'TeslaCoil']) {
+                def plugin = new String(read(base + 'CT' + machine + '.class'), 'ISO-8859-1')
+                assert plugin.contains('Lcrafttweaker/annotations/ZenRegister;')
+                assert plugin.contains('mods.' + id + '.' + machine)
+            }
+            for (lang in ['en_us', 'zh_cn']) read("assets/${id}/lang/${lang}.lang")
+            zip.entries().each { entry ->
+                String name = entry.name
+                if (!entry.directory && name.startsWith('assets/')) assert name.startsWith("assets/${id}/")
+                if (name.endsWith('.class')) {
+                    assert name.startsWith(base)
+                    def bytes = read(name)
+                    assert bytes[6] == 0 && bytes[7] == 52
+                    def text = new String(bytes, 'ISO-8859-1')
+                    if (!name.startsWith(base + 'CT')) {
+                        assert !text.contains('crafttweaker/') && !text.contains('stanhebben/zenscript/')
+                        assert !text.contains(base + 'CT')
+                    }
+                    if (!name.startsWith(base + 'JeiPlugin')) {
+                        // No hard JEI linkage from the main mod, client renderer or server.
+                        assert !text.contains('mezz/jei/') && !text.contains(base + 'JeiPlugin')
+                    }
+                }
+                assert !name.endsWith('.jar') && !name.endsWith('.java')
+            }
+        }
+    }
+}
+check.dependsOn verifyRelease

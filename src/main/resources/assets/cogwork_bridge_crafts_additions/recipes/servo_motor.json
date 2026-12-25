@@ -1,0 +1,18 @@
+{
+  "type": "forge:ore_shapeless",
+  "ingredients": [
+    {
+      "item": "cogworkbridge:mechanical_bearing"
+    },
+    {
+      "item": "cogwork_bridge_crafts_additions:electric_motor"
+    },
+    {
+      "item": "cogworkbridge:electron_tube"
+    }
+  ],
+  "result": {
+    "item": "cogwork_bridge_crafts_additions:servo_motor",
+    "count": 1
+  }
+}

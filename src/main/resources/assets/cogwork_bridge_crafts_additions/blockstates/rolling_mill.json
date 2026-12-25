@@ -1,0 +1,46 @@
+{
+  "variants": {
+    "facing=down,powered=false": {
+      "model": "cogwork_bridge_crafts_additions:rolling_mill/block"
+    },
+    "facing=down,powered=true": {
+      "model": "cogwork_bridge_crafts_additions:rolling_mill/block"
+    },
+    "facing=up,powered=false": {
+      "model": "cogwork_bridge_crafts_additions:rolling_mill/block"
+    },
+    "facing=up,powered=true": {
+      "model": "cogwork_bridge_crafts_additions:rolling_mill/block"
+    },
+    "facing=north,powered=false": {
+      "model": "cogwork_bridge_crafts_additions:rolling_mill/block",
+      "y": 270
+    },
+    "facing=north,powered=true": {
+      "model": "cogwork_bridge_crafts_additions:rolling_mill/block",
+      "y": 270
+    },
+    "facing=south,powered=false": {
+      "model": "cogwork_bridge_crafts_additions:rolling_mill/block",
+      "y": 90
+    },
+    "facing=south,powered=true": {
+      "model": "cogwork_bridge_crafts_additions:rolling_mill/block",
+      "y": 90
+    },
+    "facing=west,powered=false": {
+      "model": "cogwork_bridge_crafts_additions:rolling_mill/block",
+      "y": 180
+    },
+    "facing=west,powered=true": {
+      "model": "cogwork_bridge_crafts_additions:rolling_mill/block",
+      "y": 180
+    },
+    "facing=east,powered=false": {
+      "model": "cogwork_bridge_crafts_additions:rolling_mill/block"
+    },
+    "facing=east,powered=true": {
+      "model": "cogwork_bridge_crafts_additions:rolling_mill/block"
+    }
+  }
+}

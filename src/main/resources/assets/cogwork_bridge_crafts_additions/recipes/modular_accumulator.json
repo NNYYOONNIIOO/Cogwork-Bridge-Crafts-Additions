@@ -1,0 +1,28 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    " R ",
+    "CBC",
+    " W "
+  ],
+  "key": {
+    "B": {
+      "item": "cogworkbridge:brass_casing"
+    },
+    "C": {
+      "item": "cogwork_bridge_crafts_additions:capacitor"
+    },
+    "R": {
+      "type": "forge:ore_dict",
+      "ore": "rodCopper"
+    },
+    "W": {
+      "type": "forge:ore_dict",
+      "ore": "wireElectrum"
+    }
+  },
+  "result": {
+    "item": "cogwork_bridge_crafts_additions:modular_accumulator",
+    "count": 1
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "variants": {
+    "facing=down,powered=false": {
+      "model": "cogwork_bridge_crafts_additions:generator_terminal/block"
+    },
+    "facing=down,powered=true": {
+      "model": "cogwork_bridge_crafts_additions:generator_terminal/block"
+    },
+    "facing=up,powered=false": {
+      "model": "cogwork_bridge_crafts_additions:generator_terminal/block"
+    },
+    "facing=up,powered=true": {
+      "model": "cogwork_bridge_crafts_additions:generator_terminal/block"
+    },
+    "facing=north,powered=false": {
+      "model": "cogwork_bridge_crafts_additions:generator_terminal/block",
+      "x": 90,
+      "y": 180
+    },
+    "facing=north,powered=true": {
+      "model": "cogwork_bridge_crafts_additions:generator_terminal/block",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,powered=false": {
+      "model": "cogwork_bridge_crafts_additions:generator_terminal/block",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south,powered=true": {
+      "model": "cogwork_bridge_crafts_additions:generator_terminal/block",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west,powered=false": {
+      "model": "cogwork_bridge_crafts_additions:generator_terminal/block",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west,powered=true": {
+      "model": "cogwork_bridge_crafts_additions:generator_terminal/block",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,powered=false": {
+      "model": "cogwork_bridge_crafts_additions:generator_terminal/block",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east,powered=true": {
+      "model": "cogwork_bridge_crafts_additions:generator_terminal/block",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    " W ",
+    "WSW",
+    " W "
+  ],
+  "key": {
+    "S": {
+      "item": "cogwork_bridge_crafts_additions:spool"
+    },
+    "W": {
+      "type": "forge:ore_dict",
+      "ore": "wireCopper"
+    }
+  },
+  "result": {
+    "item": "cogwork_bridge_crafts_additions:copper_spool",
+    "count": 1
+  }
+}

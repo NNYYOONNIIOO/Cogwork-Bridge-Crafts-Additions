@@ -1,0 +1,83 @@
+{
+  "textures": {
+    "2": "cogwork_bridge_crafts_additions:block/modular_accumulator/gauge",
+    "particle": "cogwork_bridge_crafts_additions:block/modular_accumulator/gauge"
+  },
+  "elements": [
+    {
+      "from": [
+        15.75,
+        5.5,
+        8
+      ],
+      "to": [
+        16.45,
+        6.5,
+        11.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            11,
+            5,
+            12
+          ],
+          "rotation": 180,
+          "texture": "#2"
+        },
+        "east": {
+          "uv": [
+            2,
+            11,
+            5,
+            12
+          ],
+          "rotation": 180,
+          "texture": "#2"
+        },
+        "south": {
+          "uv": [
+            4,
+            11,
+            5,
+            12
+          ],
+          "rotation": 180,
+          "texture": "#2"
+        },
+        "west": {
+          "uv": [
+            2,
+            11,
+            5,
+            12
+          ],
+          "rotation": 180,
+          "texture": "#2"
+        },
+        "up": {
+          "uv": [
+            2,
+            11,
+            5,
+            12
+          ],
+          "rotation": 180,
+          "texture": "#2"
+        },
+        "down": {
+          "uv": [
+            2,
+            11,
+            5,
+            12
+          ],
+          "rotation": 180,
+          "texture": "#2"
+        }
+      }
+    }
+  ],
+  "parent": "minecraft:block/block"
+}

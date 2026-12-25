@@ -1,0 +1,23 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "IPI",
+    " S "
+  ],
+  "key": {
+    "I": {
+      "type": "forge:ore_dict",
+      "ore": "plateIron"
+    },
+    "P": {
+      "item": "cogworkbridge:industrial_iron_block"
+    },
+    "S": {
+      "item": "cogwork_bridge_crafts_additions:copper_spool"
+    }
+  },
+  "result": {
+    "item": "cogwork_bridge_crafts_additions:stator",
+    "count": 2
+  }
+}

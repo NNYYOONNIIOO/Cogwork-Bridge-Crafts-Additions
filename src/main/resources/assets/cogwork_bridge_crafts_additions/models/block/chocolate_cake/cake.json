@@ -1,0 +1,44 @@
+{
+  "textures": {
+    "particle": "cogwork_bridge_crafts_additions:block/chocolate_cake/side",
+    "bottom": "cogwork_bridge_crafts_additions:block/chocolate_cake/bottom",
+    "top": "cogwork_bridge_crafts_additions:block/chocolate_cake/top",
+    "side": "cogwork_bridge_crafts_additions:block/chocolate_cake/side"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        8,
+        15
+      ],
+      "faces": {
+        "down": {
+          "texture": "#bottom",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        }
+      }
+    }
+  ],
+  "parent": "minecraft:block/block"
+}

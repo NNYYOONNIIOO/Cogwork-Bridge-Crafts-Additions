@@ -1,0 +1,32 @@
+# eclipse
+bin
+*.launch
+.settings
+.metadata
+.classpath
+.project
+
+# idea
+out
+*.ipr
+*.iws
+*.iml
+.idea
+
+# gradle
+build
+.gradle
+
+# other
+eclipse
+run
+
+# Files from Forge MDK
+forge*changelog.txt
+
+# Local run logs and manually supplied dependencies
+logs/
+/libs/*.jar
+!/libs/cogworkbridge-forge-0.1.0-alpha.jar
+!/libs/CraftTweaker2-1.12-4.1.20.718.jar
+*.log

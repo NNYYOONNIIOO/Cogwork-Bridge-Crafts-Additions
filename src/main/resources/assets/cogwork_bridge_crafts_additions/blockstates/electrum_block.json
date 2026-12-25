@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "normal": {
+      "model": "cogwork_bridge_crafts_additions:electrum_block/block"
+    }
+  }
+}

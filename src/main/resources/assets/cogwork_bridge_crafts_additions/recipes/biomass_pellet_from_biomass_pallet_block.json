@@ -1,0 +1,12 @@
+{
+  "type": "forge:ore_shapeless",
+  "ingredients": [
+    {
+      "item": "cogwork_bridge_crafts_additions:biomass_pellet_block"
+    }
+  ],
+  "result": {
+    "item": "cogwork_bridge_crafts_additions:biomass_pellet",
+    "count": 9
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    " R ",
+    "CEC",
+    "SSS"
+  ],
+  "key": {
+    "C": {
+      "item": "cogwork_bridge_crafts_additions:connector"
+    },
+    "E": {
+      "item": "cogworkbridge:electron_tube"
+    },
+    "R": {
+      "type": "forge:ore_dict",
+      "ore": "dustRedstone"
+    },
+    "S": {
+      "type": "forge:ore_dict",
+      "ore": "stone"
+    }
+  },
+  "result": {
+    "item": "cogwork_bridge_crafts_additions:redstone_relay",
+    "count": 1
+  }
+}

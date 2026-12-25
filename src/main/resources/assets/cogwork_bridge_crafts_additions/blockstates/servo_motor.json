@@ -1,0 +1,29 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "cogwork_bridge_crafts_additions:servo_motor/block",
+      "x": 270,
+      "y": 270
+    },
+    "facing=up": {
+      "model": "cogwork_bridge_crafts_additions:servo_motor/block",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "cogwork_bridge_crafts_additions:servo_motor/block",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "cogwork_bridge_crafts_additions:servo_motor/block"
+    },
+    "facing=west": {
+      "model": "cogwork_bridge_crafts_additions:servo_motor/block",
+      "y": 90
+    },
+    "facing=east": {
+      "model": "cogwork_bridge_crafts_additions:servo_motor/block",
+      "y": 270
+    }
+  }
+}

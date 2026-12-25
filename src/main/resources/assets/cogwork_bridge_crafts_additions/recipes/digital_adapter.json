@@ -1,0 +1,19 @@
+{
+  "type": "forge:ore_shapeless",
+  "ingredients": [
+    {
+      "item": "cogworkbridge:electron_tube"
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "plateBrass"
+    },
+    {
+      "item": "minecraft:redstone_torch"
+    }
+  ],
+  "result": {
+    "item": "cogwork_bridge_crafts_additions:digital_adapter",
+    "count": 1
+  }
+}

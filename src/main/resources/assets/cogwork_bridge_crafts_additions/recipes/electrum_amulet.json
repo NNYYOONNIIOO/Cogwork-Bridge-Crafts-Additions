@@ -1,0 +1,30 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    " WW",
+    "EZW",
+    "GE "
+  ],
+  "key": {
+    "E": {
+      "type": "forge:ore_dict",
+      "ore": "ingotElectrum"
+    },
+    "G": {
+      "type": "forge:ore_dict",
+      "ore": "dustDiamond"
+    },
+    "W": {
+      "type": "forge:ore_dict",
+      "ore": "wireElectrum"
+    },
+    "Z": {
+      "type": "forge:ore_dict",
+      "ore": "plateZinc"
+    }
+  },
+  "result": {
+    "item": "cogwork_bridge_crafts_additions:electrum_amulet",
+    "count": 1
+  }
+}

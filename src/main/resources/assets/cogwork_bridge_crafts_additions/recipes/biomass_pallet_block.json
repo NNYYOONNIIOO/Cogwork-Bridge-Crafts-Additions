@@ -1,0 +1,17 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "cogwork_bridge_crafts_additions:biomass_pellet"
+    }
+  },
+  "result": {
+    "item": "cogwork_bridge_crafts_additions:biomass_pellet_block",
+    "count": 1
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "variants": {
+    "bottom=false,facing=down,powered=false,top=false": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_middle"
+    },
+    "bottom=true,facing=down,powered=false,top=false": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_bottom"
+    },
+    "bottom=false,facing=down,powered=false,top=true": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_top"
+    },
+    "bottom=true,facing=down,powered=false,top=true": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_single"
+    },
+    "bottom=false,facing=down,powered=true,top=false": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_middle"
+    },
+    "bottom=true,facing=down,powered=true,top=false": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_bottom"
+    },
+    "bottom=false,facing=down,powered=true,top=true": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_top"
+    },
+    "bottom=true,facing=down,powered=true,top=true": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_single"
+    },
+    "bottom=false,facing=up,powered=false,top=false": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_middle"
+    },
+    "bottom=true,facing=up,powered=false,top=false": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_bottom"
+    },
+    "bottom=false,facing=up,powered=false,top=true": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_top"
+    },
+    "bottom=true,facing=up,powered=false,top=true": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_single"
+    },
+    "bottom=false,facing=up,powered=true,top=false": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_middle"
+    },
+    "bottom=true,facing=up,powered=true,top=false": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_bottom"
+    },
+    "bottom=false,facing=up,powered=true,top=true": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_top"
+    },
+    "bottom=true,facing=up,powered=true,top=true": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_single"
+    },
+    "bottom=false,facing=north,powered=false,top=false": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_middle"
+    },
+    "bottom=true,facing=north,powered=false,top=false": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_bottom"
+    },
+    "bottom=false,facing=north,powered=false,top=true": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_top"
+    },
+    "bottom=true,facing=north,powered=false,top=true": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_single"
+    },
+    "bottom=false,facing=north,powered=true,top=false": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_middle"
+    },
+    "bottom=true,facing=north,powered=true,top=false": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_bottom"
+    },
+    "bottom=false,facing=north,powered=true,top=true": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_top"
+    },
+    "bottom=true,facing=north,powered=true,top=true": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_single"
+    },
+    "bottom=false,facing=south,powered=false,top=false": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_middle"
+    },
+    "bottom=true,facing=south,powered=false,top=false": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_bottom"
+    },
+    "bottom=false,facing=south,powered=false,top=true": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_top"
+    },
+    "bottom=true,facing=south,powered=false,top=true": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_single"
+    },
+    "bottom=false,facing=south,powered=true,top=false": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_middle"
+    },
+    "bottom=true,facing=south,powered=true,top=false": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_bottom"
+    },
+    "bottom=false,facing=south,powered=true,top=true": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_top"
+    },
+    "bottom=true,facing=south,powered=true,top=true": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_single"
+    },
+    "bottom=false,facing=west,powered=false,top=false": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_middle"
+    },
+    "bottom=true,facing=west,powered=false,top=false": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_bottom"
+    },
+    "bottom=false,facing=west,powered=false,top=true": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_top"
+    },
+    "bottom=true,facing=west,powered=false,top=true": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_single"
+    },
+    "bottom=false,facing=west,powered=true,top=false": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_middle"
+    },
+    "bottom=true,facing=west,powered=true,top=false": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_bottom"
+    },
+    "bottom=false,facing=west,powered=true,top=true": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_top"
+    },
+    "bottom=true,facing=west,powered=true,top=true": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_single"
+    },
+    "bottom=false,facing=east,powered=false,top=false": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_middle"
+    },
+    "bottom=true,facing=east,powered=false,top=false": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_bottom"
+    },
+    "bottom=false,facing=east,powered=false,top=true": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_top"
+    },
+    "bottom=true,facing=east,powered=false,top=true": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_single"
+    },
+    "bottom=false,facing=east,powered=true,top=false": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_middle"
+    },
+    "bottom=true,facing=east,powered=true,top=false": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_bottom"
+    },
+    "bottom=false,facing=east,powered=true,top=true": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_top"
+    },
+    "bottom=true,facing=east,powered=true,top=true": {
+      "model": "cogwork_bridge_crafts_additions:modular_accumulator/block_single"
+    }
+  }
+}
