@@ -39,6 +39,20 @@ jobs:
             gradle/wrapper/gradle-wrapper.properties
             libs/*.jar
 
+      - name: Prime the ForgeGradle 3 remapper on cold runners
+        shell: bash
+        run: |
+          # FG3 can fail to fetch this tool while resolving multiple fg.deobf dependencies.
+          path=net/minecraftforge/installertools/1.1.10/installertools-1.1.10-fatjar.jar
+          jar="${GRADLE_USER_HOME:-$HOME/.gradle}/caches/forge_gradle/maven_downloader/$path"
+          sha=3569eb4969a2db161fe2bda9f8aa9fa56d221f83a2779dd87af0fe22d7797099
+          if [[ ! -f "$jar" ]] || ! echo "$sha  $jar" | sha256sum --check --status; then
+            curl --proto '=https' --fail --silent --show-error --location --retry 4 --retry-all-errors \
+              "https://maven.minecraftforge.net/$path" -o "$RUNNER_TEMP/installertools.jar"
+            echo "$sha  $RUNNER_TEMP/installertools.jar" | sha256sum --check
+            install -Dm644 "$RUNNER_TEMP/installertools.jar" "$jar"
+          fi
+
       - name: Build, test and verify the reobfuscated Forge JAR
         shell: bash
         run: |
