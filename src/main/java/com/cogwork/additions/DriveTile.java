@@ -212,10 +212,15 @@ public final class DriveTile extends KineticTileEntity implements Control.Adjust
     @Override
     public void adjust(EntityPlayer player, EnumFacing side, int delta) {
         if (!kind.motor()) return;
-        rpm = Control.step(rpm, delta, true);
+        setTargetSpeed(Control.step(rpm, delta, true));
+        if (delta != 0) Device.message(player, "speed", rpm);
+    }
+
+    void setTargetSpeed(int target) {
+        if (!kind.motor() || target == rpm || target < -256 || target > 256) return;
+        rpm = target;
         markDirty();
         sync();
-        if (delta != 0) Device.message(player, "speed", rpm);
     }
 
     void collect(EntityItem e) {

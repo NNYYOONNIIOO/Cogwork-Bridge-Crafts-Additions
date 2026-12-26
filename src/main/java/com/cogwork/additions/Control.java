@@ -34,6 +34,7 @@ public final class Control implements IMessage {
         channel = NetworkRegistry.INSTANCE.newSimpleChannel("cog_craft_add");
         channel.registerMessage(Handler.class, Control.class, 0, Side.SERVER);
         channel.registerMessage(Inspection.Handler.class, Inspection.class, 1, Side.CLIENT);
+        channel.registerMessage(MotorSpeed.Handler.class, MotorSpeed.class, 2, Side.SERVER);
     }
 
     static boolean wrench(ItemStack s) {
@@ -66,6 +67,18 @@ public final class Control implements IMessage {
         buf.writeByte(delta);
     }
 
+    static boolean canEdit(
+            EntityPlayerMP p, WorldServer w, int dimension, BlockPos pos, EnumFacing side) {
+        return p.isEntityAlive()
+                && !p.isSpectator()
+                && p.world == w
+                && p.dimension == dimension
+                && p.getDistanceSqToCenter(pos) <= 36
+                && w.isBlockLoaded(pos)
+                && w.isBlockModifiable(p, pos)
+                && p.canPlayerEdit(pos, side, p.getHeldItemMainhand());
+    }
+
     public static final class Handler implements IMessageHandler<Control, IMessage> {
         @Override
         public IMessage onMessage(Control msg, MessageContext ctx) {
@@ -73,19 +86,12 @@ public final class Control implements IMessage {
             WorldServer w = p.getServerWorld();
             w.addScheduledTask(
                     () -> {
-                        if (!p.isEntityAlive()
-                                || p.isSpectator()
-                                || p.world != w
-                                || p.dimension != msg.dimension
-                                || msg.face < 0
+                        if (msg.face < 0
                                 || msg.face > 5
-                                || Math.abs(msg.delta) != 1 && Math.abs(msg.delta) != 16
-                                || p.getDistanceSqToCenter(msg.pos) > 36
-                                || !w.isBlockLoaded(msg.pos)
-                                || !w.isBlockModifiable(p, msg.pos)
-                                || !p.isSneaking()) return;
+                                || !p.isSneaking()
+                                || Math.abs(msg.delta) != 1 && Math.abs(msg.delta) != 16) return;
                         EnumFacing side = EnumFacing.byIndex(msg.face);
-                        if (!p.canPlayerEdit(msg.pos, side, p.getHeldItemMainhand())) return;
+                        if (!canEdit(p, w, msg.dimension, msg.pos, side)) return;
                         TileEntity t = w.getTileEntity(msg.pos);
                         if (t instanceof Adjustable) ((Adjustable) t).adjust(p, side, msg.delta);
                     });
