@@ -9,7 +9,8 @@ apply plugin: 'net.minecraftforge.gradle'
 apply plugin: 'eclipse'
 
 group = 'com.cogwork.additions'
-version = '0.1.2-alpha'
+// Fixed mod version. Use the Git commit to distinguish builds.
+version = '0.1.0'
 archivesBaseName = 'cogwork-bridge-crafts-additions-1.12.2'
 sourceCompatibility = targetCompatibility = JavaVersion.VERSION_1_8
 minecraft {
@@ -84,6 +85,8 @@ task verifyRelease(dependsOn: 'reobfJar') {
             }
             def metadata = new groovy.json.JsonSlurper().parseText(new String(read('mcmod.info'), 'UTF-8'))[0]
             assert metadata.modid == id && metadata.version == project.version
+            assert metadata.logoFile == 'pack.png'
+            assert javax.imageio.ImageIO.read(new ByteArrayInputStream(read(metadata.logoFile))) != null
             assert metadata.name == 'Cogwork Bridge Crafts & Additions' && metadata.mcversion == '1.12.2'
             assert java.util.Arrays.equals(read('META-INF/LICENSE'), file('LICENSE').bytes)
             assert new String(read(base+'Control.class'), 'ISO-8859-1').contains('cog_craft_add')

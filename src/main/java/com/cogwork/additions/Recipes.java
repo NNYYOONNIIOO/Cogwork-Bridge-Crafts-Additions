@@ -2,6 +2,7 @@ package com.cogwork.additions;
 
 import static com.cogwork.additions.Additions.*;
 
+import com.cogwork.cogworkbridge.content.processing.RecipeControl;
 import com.cogwork.cogworkbridge.content.processing.UpstreamProcessingRecipes;
 import com.cogwork.cogworkbridge.content.processing.UpstreamProcessingRecipes.*;
 
@@ -9,6 +10,7 @@ import net.minecraft.init.*;
 import net.minecraft.item.*;
 import net.minecraft.item.crafting.Ingredient;
 import net.minecraft.util.ResourceLocation;
+import net.minecraftforge.common.crafting.CompoundIngredient;
 import net.minecraftforge.fluids.*;
 import net.minecraftforge.fml.common.registry.*;
 import net.minecraftforge.oredict.OreDictionary;
@@ -47,21 +49,57 @@ final class Recipes {
         return s;
     }
 
-    static List<ItemStack> options(String key) {
-        List<ItemStack> choices = new ArrayList<>();
-        if (key == null) return choices;
+    private static void addExample(List<ItemStack> examples, ItemStack stack) {
+        if (stack.isEmpty()) return;
+        for (ItemStack other : examples)
+            if (ItemStack.areItemsEqual(other, stack)
+                    && ItemStack.areItemStackTagsEqual(other, stack)) return;
+        examples.add(RecipeControl.oneUnit(stack));
+    }
+
+    // The bridge displays examples but must still match ore entries added after FML init.
+    private static List<ItemStack> options(String key) {
+        List<ItemStack> examples = new ArrayList<>();
+        List<ItemStack> fixed = new ArrayList<>();
+        List<String> ores = new ArrayList<>();
         for (String name : key.split("\\|")) {
             if (name.startsWith("#")) {
-                choices.addAll(OreDictionary.getOres(name.substring(1), false));
+                String ore = name.substring(1);
+                ores.add(ore);
+                for (ItemStack s : OreDictionary.getOres(ore, false)) addExample(examples, s);
                 continue;
             }
-            ItemStack s = get(name.replace("*", ""));
+            boolean wildcard = name.startsWith("*");
+            ItemStack s = get(wildcard ? name.substring(1) : name);
             if (!s.isEmpty()) {
-                if (name.startsWith("*")) s.setItemDamage(OreDictionary.WILDCARD_VALUE);
-                choices.add(s);
+                if (wildcard) s.setItemDamage(OreDictionary.WILDCARD_VALUE);
+                fixed.add(s);
+                addExample(examples, s);
             }
         }
-        return choices;
+        if (ores.isEmpty()) return fixed;
+        return new RecipeControl.Choices(
+                examples,
+                input -> {
+                    if (RecipeControl.matches(fixed, input)) return true;
+                    for (String ore : ores)
+                        if (RecipeControl.matches(OreDictionary.getOres(ore, false), input))
+                            return true;
+                    return false;
+                });
+    }
+
+    private static Ingredient anyOf(Ingredient... inputs) {
+        // An item can be registered as both rodX and stickX. Give JEI one copy per variant.
+        return new CompoundIngredient(Arrays.asList(inputs)) {
+            @Override
+            public ItemStack[] getMatchingStacks() {
+                List<ItemStack> examples = new ArrayList<>();
+                for (Ingredient child : getChildren())
+                    for (ItemStack stack : child.getMatchingStacks()) addExample(examples, stack);
+                return examples.toArray(new ItemStack[0]);
+            }
+        };
     }
 
     private static void charge(String in, String out, int cost, int rate) {
@@ -174,27 +212,39 @@ final class Recipes {
                 new String[] {
                     "ingotAluminum", "ingotSteel", "plateLead", "plateSteel", "plateAluminum"
                 }) {
-            List<ItemStack> outputs =
-                    options((key.startsWith("ingot") ? "#stick" : "#wire") + key.substring(5));
-            if (!outputs.isEmpty() && !options("#" + key).isEmpty()) {
-                ItemStack out = outputs.get(0).copy();
+            if (OreDictionary.getOres(key, false).isEmpty()) continue;
+            String metal = key.substring(5);
+            String outputs =
+                    key.startsWith("ingot") ? "#stick" + metal + "|#rod" + metal : "#wire" + metal;
+            for (ItemStack variant : options(outputs)) {
+                if (variant.getItemDamage() == OreDictionary.WILDCARD_VALUE
+                        || variant.getMaxStackSize() < 2) continue;
+                ItemStack out = variant.copy();
                 out.setCount(2);
                 rolling.add(new OreIngredient(key), out, 0, 0);
+                break;
             }
         }
         rolling.add(
-                Ingredient.fromStacks(
-                        options("paper|reeds|farmers_future_delight:bamboo")
-                                .toArray(new ItemStack[0])),
+                anyOf(
+                        new OreIngredient("paper"),
+                        new OreIngredient("sugarcane"),
+                        new OreIngredient("bamboo"),
+                        new OreIngredient("cropBamboo"),
+                        Ingredient.fromStacks(get("farmers_future_delight:bamboo"))),
                 stack("straw"),
                 0,
                 0);
-        charge("gold_block", "+electrum_block", 324000, 360);
-        charge("gold_ingot", "+electrum_ingot", 36000, 360);
-        charge("gold_nugget", "+electrum_nugget", 4000, 360);
-        charge("+gold_rod", "+electrum_rod", 18000, 360);
-        charge("@golden_sheet", "+electrum_sheet", 36000, 360);
-        charge("+gold_wire", "+electrum_wire", 18000, 360);
+        charges.add(new OreIngredient("blockGold"), stack("electrum_block"), 324000, 360);
+        charges.add(new OreIngredient("ingotGold"), stack("electrum_ingot"), 36000, 360);
+        charges.add(new OreIngredient("nuggetGold"), stack("electrum_nugget"), 4000, 360);
+        charges.add(
+                anyOf(new OreIngredient("rodGold"), new OreIngredient("stickGold")),
+                stack("electrum_rod"),
+                18000,
+                360);
+        charges.add(new OreIngredient("plateGold"), stack("electrum_sheet"), 36000, 360);
+        charges.add(new OreIngredient("wireGold"), stack("electrum_wire"), 18000, 360);
         for (String domain : new String[] {"farmers_future_delight", "minecraft"}) {
             net.minecraft.enchantment.Enchantment channeling =
                     ForgeRegistries.ENCHANTMENTS.getValue(
@@ -246,17 +296,17 @@ final class Recipes {
                 "alternator",
                 true,
                 "  A  / ISI /ISRSI/ ISI /  A  ",
-                "A@andesite_alloy",
+                "A#ingotAndesiteAlloy|@andesite_alloy",
                 "I#plateIron",
-                "R#rodIron",
+                "R#rodIron|#stickIron",
                 "S+copper_spool");
         mech(
                 "electric_motor",
                 true,
                 "  A  / BSB /BSRSB/ BCB ",
-                "A@andesite_alloy",
+                "A#ingotAndesiteAlloy|@andesite_alloy",
                 "B#plateBrass",
-                "R#rodIron",
+                "R#rodIron|#stickIron",
                 "S+copper_spool",
                 "C+capacitor");
         mech(
@@ -288,13 +338,13 @@ final class Recipes {
                 false,
                 " SSS /SSISS/SIHIS/SSISS/ SSS ",
                 "H@shaft",
-                "I@industrial_iron_block",
+                "I#blockIndustrialIron|@industrial_iron_block",
                 "S+copper_spool");
         mech(
                 "tesla_coil",
                 true,
                 "SSS/ A /CBC/PEP",
-                "A@andesite_alloy",
+                "A#ingotAndesiteAlloy|@andesite_alloy",
                 "B@brass_casing",
                 "C+capacitor",
                 "E@electron_tube",
@@ -302,7 +352,7 @@ final class Recipes {
                 "S+copper_spool");
         process("pressing", "#ingotZinc", "+zinc_sheet", 0, null);
         process("pressing", "#ingotElectrum", "+electrum_sheet", 0, null);
-        process("crushing", "diamond", "+diamond_grit", 300, null);
+        process("crushing", "#gemDiamond", "+diamond_grit", 300, null);
         process("filling", "bucket", "+seed_oil_bucket", 0, fluid("seed_oil", 1000));
         process("filling", "bucket", "+bioethanol_bucket", 0, fluid("bioethanol", 1000));
         process("filling", "+cake_base_baked", "cake", 0, fluid("milk", 1000));
@@ -315,7 +365,8 @@ final class Recipes {
                 ItemStack.EMPTY,
                 fluid("seed_oil", 100),
                 null,
-                "#listAllseed|wheat_seeds|pumpkin_seeds|melon_seeds|beetroot_seeds");
+                "#listAllseed|#seedWheat|#seedPumpkin|#seedMelon|#seedBeetroot"
+                        + "|wheat_seeds|pumpkin_seeds|melon_seeds|beetroot_seeds");
         basin(
                 "biomass_pellet",
                 true,
@@ -331,10 +382,10 @@ final class Recipes {
                 stack("cake_base"),
                 null,
                 null,
-                "egg|#egg",
-                "sugar",
-                "sugar",
-                "@dough");
+                "#egg",
+                "#dustSugar|sugar",
+                "#dustSugar|sugar",
+                "#foodDough|@dough");
         basin(
                 "bioethanol",
                 false,
@@ -342,7 +393,7 @@ final class Recipes {
                 ItemStack.EMPTY,
                 fluid("bioethanol", 125),
                 null,
-                "sugar",
+                "#dustSugar|sugar",
                 "@cinder_flour",
                 "+biomass",
                 "+biomass");
@@ -364,17 +415,29 @@ final class Recipes {
                 fluid("lava", 25),
                 "#cobblestone",
                 "@cinder_flour");
-        biomass("crops", "#listAllcrop|wheat|beetroot|potato|carrot|pumpkin|melon", 2);
-        biomass("flowers", "*red_flower|yellow_flower|*double_plant", 2);
+        biomass(
+                "crops",
+                "#listAllcrop|#cropWheat|#cropPotato|#cropCarrot|#cropBeetroot"
+                        + "|#cropPumpkin|#cropMelon|beetroot|pumpkin|melon",
+                2);
+        biomass(
+                "flowers",
+                "#cogworkBridgeSmallFlower|#flower|*red_flower|yellow_flower|*double_plant",
+                2);
         biomass("honeycomb", "#honeycomb|farmers_future_delight:honeycomb", 1);
-        biomass("leaves", "#treeLeaves|*leaves|*leaves2", 3);
+        biomass("leaves", "#treeLeaves", 3);
         biomass(
                 "plant_foods",
-                "apple|melon|potato|carrot|beetroot|#listAllfruit|#listAllveggie",
+                "#listAllfruit|#listAllveggie|#cropApple|#cropMelon|#cropPotato|#cropCarrot"
+                        + "|#cropBeetroot|apple|melon|beetroot",
                 2);
-        biomass("plants", "*tallgrass|vine|reeds|waterlily|cactus|brown_mushroom|red_mushroom", 3);
-        biomass("saplings", "#treeSapling|*sapling", 3);
-        biomass("sticks", "stick", 8);
+        biomass(
+                "plants",
+                "#vine|#sugarcane|#blockCactus|#cropMushroom"
+                        + "|*tallgrass|waterlily|brown_mushroom|red_mushroom",
+                3);
+        biomass("saplings", "#treeSapling", 3);
+        biomass("sticks", "#stickWood", 8);
         GameRegistry.addSmelting(ITEMS.get("cake_base"), stack("cake_base_baked"), .35f);
     }
 }

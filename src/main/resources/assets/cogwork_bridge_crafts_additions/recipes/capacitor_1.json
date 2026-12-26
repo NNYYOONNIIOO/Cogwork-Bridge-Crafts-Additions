@@ -10,9 +10,15 @@
       "type": "forge:ore_dict",
       "ore": "plateCopper"
     },
-    "T": {
-      "item": "minecraft:redstone_torch"
-    },
+    "T": [
+      {
+        "type": "forge:ore_dict",
+        "ore": "torchRedstone"
+      },
+      {
+        "item": "minecraft:redstone_torch"
+      }
+    ],
     "Z": {
       "type": "forge:ore_dict",
       "ore": "plateZinc"

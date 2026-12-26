@@ -10,10 +10,16 @@
       "type": "forge:ore_dict",
       "ore": "plateIron"
     },
-    "R": {
-      "type": "forge:ore_dict",
-      "ore": "rodIron"
-    }
+    "R": [
+      {
+        "type": "forge:ore_dict",
+        "ore": "rodIron"
+      },
+      {
+        "type": "forge:ore_dict",
+        "ore": "stickIron"
+      }
+    ]
   },
   "result": {
     "item": "cogwork_bridge_crafts_additions:spool",

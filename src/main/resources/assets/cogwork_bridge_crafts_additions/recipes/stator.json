@@ -9,9 +9,15 @@
       "type": "forge:ore_dict",
       "ore": "plateIron"
     },
-    "P": {
-      "item": "cogworkbridge:industrial_iron_block"
-    },
+    "P": [
+      {
+        "type": "forge:ore_dict",
+        "ore": "blockIndustrialIron"
+      },
+      {
+        "item": "cogworkbridge:industrial_iron_block"
+      }
+    ],
     "S": {
       "item": "cogwork_bridge_crafts_additions:copper_spool"
     }

@@ -2,7 +2,8 @@
   "type": "forge:ore_shapeless",
   "ingredients": [
     {
-      "item": "minecraft:paper"
+      "type": "forge:ore_dict",
+      "ore": "paper"
     },
     {
       "type": "forge:ore_dict",

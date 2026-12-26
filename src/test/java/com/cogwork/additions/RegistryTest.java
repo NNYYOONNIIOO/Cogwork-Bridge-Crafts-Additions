@@ -11,7 +11,11 @@ import net.minecraft.client.renderer.block.model.ModelBlockDefinition;
 import net.minecraft.client.renderer.block.statemap.DefaultStateMapper;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.crafting.IRecipe;
+import net.minecraft.item.crafting.Ingredient;
 import net.minecraft.util.ResourceLocation;
+import net.minecraftforge.common.crafting.CraftingHelper;
+import net.minecraftforge.common.crafting.JsonContext;
 import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
 import net.minecraftforge.oredict.OreDictionary;
@@ -20,6 +24,9 @@ import org.junit.jupiter.api.*;
 
 import java.io.Reader;
 import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Arrays;
+import java.util.List;
 
 class RegistryTest {
     // FFD's sound initializer needs the live Forge class transformer. Only
@@ -32,6 +39,50 @@ class RegistryTest {
 
     static Item copper, bamboo;
     private static boolean registered;
+
+    // One foreign item with many variants catches accidental item-only matches.
+    private static Item material;
+    private static final List<String> ORES =
+            Arrays.asList(
+                    "blockElectrum",
+                    "ingotElectrum",
+                    "nuggetElectrum",
+                    "plateElectrum",
+                    "wireElectrum",
+                    "rodElectrum",
+                    "stickElectrum",
+                    "blockGold",
+                    "ingotGold",
+                    "nuggetGold",
+                    "plateGold",
+                    "rodGold",
+                    "stickGold",
+                    "wireGold",
+                    "stickIron",
+                    "stickCopper",
+                    "rodLargeConnector",
+                    "ingotAndesiteAlloy",
+                    "blockIndustrialIron",
+                    "torchRedstone",
+                    "ingotSilver",
+                    "ingotSteel",
+                    "rodSteel",
+                    "paper",
+                    "sugarcane",
+                    "cropBamboo",
+                    "gemDiamond",
+                    "stickWood",
+                    "seedWheat",
+                    "cropWheat",
+                    "egg",
+                    "dustSugar",
+                    "foodDough");
+
+    static ItemStack other(String ore) {
+        int meta = ORES.indexOf(ore);
+        assertTrue(meta >= 0, ore);
+        return new ItemStack(material, 1, meta);
+    }
 
     @BeforeAll
     static synchronized void register() {
@@ -81,6 +132,10 @@ class RegistryTest {
         Additions.items(
                 new RegistryEvent.Register<Item>(
                         new ResourceLocation("minecraft:items"), ForgeRegistries.ITEMS));
+        material = new Item().setHasSubtypes(true).setRegistryName("testmod", "material");
+        ForgeRegistries.ITEMS.register(material);
+        for (String ore : ORES) OreDictionary.registerOre(ore, other(ore));
+        CraftingHelper.init();
         Recipes.processing();
         registered = true;
     }
@@ -193,28 +248,28 @@ class RegistryTest {
             }
     }
 
+    static IRecipe readRecipe(Path file) throws Exception {
+        try (Reader reader = Files.newBufferedReader(file)) {
+            return CraftingHelper.getRecipe(
+                    new com.google.gson.JsonParser().parse(reader).getAsJsonObject(),
+                    new JsonContext(Additions.ID));
+        }
+    }
+
     @Test
     void forgeCraftingRecipes() throws Exception {
-        net.minecraftforge.common.crafting.CraftingHelper.init();
-        net.minecraftforge.common.crafting.JsonContext context =
-                new net.minecraftforge.common.crafting.JsonContext(Additions.ID);
         int count = 0;
-        try (java.nio.file.DirectoryStream<java.nio.file.Path> files =
+        try (java.nio.file.DirectoryStream<Path> files =
                 Files.newDirectoryStream(AssetsTest.root.resolve("recipes"), "*.json")) {
-            for (java.nio.file.Path file : files)
-                try (Reader reader = Files.newBufferedReader(file)) {
-                    com.google.gson.JsonObject json =
-                            new com.google.gson.JsonParser().parse(reader).getAsJsonObject();
-                    net.minecraft.item.crafting.IRecipe recipe =
-                            net.minecraftforge.common.crafting.CraftingHelper.getRecipe(
-                                    json, context);
-                    assertFalse(recipe.getRecipeOutput().isEmpty(), file.toString());
-                    for (net.minecraft.item.crafting.Ingredient i : recipe.getIngredients()) {
-                        if (i != net.minecraft.item.crafting.Ingredient.EMPTY)
-                            assertNotEquals(0, i.getMatchingStacks().length, file.toString());
-                    }
-                    count++;
+            for (Path file : files) {
+                IRecipe recipe = readRecipe(file);
+                assertFalse(recipe.getRecipeOutput().isEmpty(), file.toString());
+                for (Ingredient i : recipe.getIngredients()) {
+                    if (i != Ingredient.EMPTY)
+                        assertNotEquals(0, i.getMatchingStacks().length, file.toString());
                 }
+                count++;
+            }
         }
         assertEquals(26, count);
     }

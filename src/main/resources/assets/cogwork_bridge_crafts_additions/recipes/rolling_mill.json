@@ -6,9 +6,15 @@
     "ACA"
   ],
   "key": {
-    "A": {
-      "item": "cogworkbridge:andesite_alloy"
-    },
+    "A": [
+      {
+        "type": "forge:ore_dict",
+        "ore": "ingotAndesiteAlloy"
+      },
+      {
+        "item": "cogworkbridge:andesite_alloy"
+      }
+    ],
     "C": {
       "item": "cogworkbridge:andesite_casing"
     },

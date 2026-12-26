@@ -23,7 +23,7 @@ import java.util.Map;
 @Mod(
         modid = Additions.ID,
         name = "Cogwork Bridge Crafts & Additions",
-        version = "0.1.2-alpha",
+        version = "0.1.0",
         acceptedMinecraftVersions = "[1.12.2]",
         dependencies = "required-after:cogworkbridge@[0.1.0-alpha,)")
 @Mod.EventBusSubscriber(modid = Additions.ID)

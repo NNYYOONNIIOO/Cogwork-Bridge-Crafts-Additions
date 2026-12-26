@@ -1,16 +1,46 @@
 {
   "type": "forge:ore_shapeless",
   "ingredients": [
-    {
-      "type": "forge:ore_dict",
-      "ore": "rodLargeConnector"
-    },
-    {
-      "item": "cogworkbridge:andesite_alloy"
-    },
-    {
-      "item": "cogworkbridge:andesite_alloy"
-    },
+    [
+      {
+        "type": "forge:ore_dict",
+        "ore": "rodLargeConnector"
+      },
+      {
+        "type": "forge:ore_dict",
+        "ore": "rodGold"
+      },
+      {
+        "type": "forge:ore_dict",
+        "ore": "stickGold"
+      },
+      {
+        "type": "forge:ore_dict",
+        "ore": "rodElectrum"
+      },
+      {
+        "type": "forge:ore_dict",
+        "ore": "stickElectrum"
+      }
+    ],
+    [
+      {
+        "type": "forge:ore_dict",
+        "ore": "ingotAndesiteAlloy"
+      },
+      {
+        "item": "cogworkbridge:andesite_alloy"
+      }
+    ],
+    [
+      {
+        "type": "forge:ore_dict",
+        "ore": "ingotAndesiteAlloy"
+      },
+      {
+        "item": "cogworkbridge:andesite_alloy"
+      }
+    ],
     {
       "type": "forge:ore_dict",
       "ore": "slimeball"

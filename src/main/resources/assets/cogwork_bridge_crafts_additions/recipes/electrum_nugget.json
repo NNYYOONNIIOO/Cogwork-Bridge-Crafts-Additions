@@ -2,7 +2,8 @@
   "type": "forge:ore_shapeless",
   "ingredients": [
     {
-      "item": "cogwork_bridge_crafts_additions:electrum_ingot"
+      "type": "forge:ore_dict",
+      "ore": "ingotElectrum"
     }
   ],
   "result": {

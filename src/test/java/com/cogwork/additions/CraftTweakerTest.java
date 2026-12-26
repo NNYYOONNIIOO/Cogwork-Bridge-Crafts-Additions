@@ -80,9 +80,9 @@ class CraftTweakerTest {
                         "\n",
                         "import mods.cogwork_bridge_crafts_additions.TeslaCoil;",
                         "import mods.cogwork_bridge_crafts_additions.RollingMill;",
-                        "TeslaCoil.removeByInput(<minecraft:gold_ingot>);",
+                        "TeslaCoil.removeByInput(<ore:ingotGold>);",
                         "TeslaCoil.addRecipe(<cogwork_bridge_crafts_additions:electrum_ingot>,"
-                                + " <minecraft:gold_ingot>, 18000, 360);",
+                                + " <ore:ingotGold>, 18000, 360);",
                         "RollingMill.removeByOutput(<cogwork_bridge_crafts_additions:copper_wire>);",
                         "RollingMill.addRecipe(<cogwork_bridge_crafts_additions:copper_wire> * 3,"
                                 + " <ore:plateCopper>);");
@@ -99,6 +99,7 @@ class CraftTweakerTest {
         run.run();
         MachineRecipes.Recipe recipe = Recipes.charge(new ItemStack(Items.GOLD_INGOT));
         assertEquals(18000, recipe.cost);
+        assertSame(recipe, Recipes.charge(RegistryTest.other("ingotGold")));
         assertEquals(360, recipe.rate);
         assertSame(Additions.ITEMS.get("electrum_ingot"), recipe.output.getItem());
         DriveTile mill = new DriveTile(Kind.ROLLING_MILL);
@@ -108,6 +109,18 @@ class CraftTweakerTest {
         ItemStack wires = mill.mill.extractItem(1, 64, false);
         assertSame(Additions.ITEMS.get("copper_wire"), wires.getItem());
         assertEquals(3, wires.getCount());
+    }
+
+    @Test
+    void removingOneVariantPreservesOtherMembersOfTheSameOre() {
+        CTTeslaCoil.removeByInput(item(Items.GOLD_INGOT));
+        assertNull(Recipes.charge(new ItemStack(Items.GOLD_INGOT)));
+        assertEquals(36000, Recipes.charge(RegistryTest.other("ingotGold")).cost);
+        CTRollingMill.removeByInput(
+                CraftTweakerMC.getIItemStack(RegistryTest.other("plateElectrum")));
+        assertTrue(Recipes.roll(RegistryTest.other("plateElectrum")).isEmpty());
+        assertEquals(2, Recipes.roll(Additions.stack("electrum_sheet")).getCount());
+        assertEquals(2, Recipes.roll(RegistryTest.other("ingotElectrum")).getCount());
     }
 
     @Test

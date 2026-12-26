@@ -179,6 +179,24 @@ class JeiIntegrationTest {
     }
 
     @Test
+    void alternativeMetalsShareTheSamePageAndDuplicateAliasesAppearOnlyOnce() {
+        List<IRecipeWrapper> rods = lookup("charging", OUTPUT, stack("electrum_rod"));
+        assertEquals(1, rods.size());
+        for (String ore : Arrays.asList("rodGold", "stickGold"))
+            assertEquals(rods, lookup("charging", INPUT, RegistryTest.other(ore)));
+        List<ItemStack> inputs = get(rods.get(0)).getInputs(VanillaTypes.ITEM).get(0);
+        assertEquals(
+                1,
+                inputs.stream().filter(s -> ItemStack.areItemsEqual(s, stack("gold_rod"))).count());
+        assertEquals(
+                lookup("charging", OUTPUT, stack("electrum_ingot")),
+                lookup("charging", INPUT, RegistryTest.other("ingotGold")));
+        assertEquals(
+                lookup("rolling", OUTPUT, stack("electrum_wire")),
+                lookup("rolling", INPUT, RegistryTest.other("plateElectrum")));
+    }
+
+    @Test
     void editsReplaceInputsAndOutputsInBothJeiIndexes() {
         RecipeRegistry original = index;
         try {

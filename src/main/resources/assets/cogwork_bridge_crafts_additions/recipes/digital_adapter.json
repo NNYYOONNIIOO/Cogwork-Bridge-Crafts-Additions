@@ -8,9 +8,15 @@
       "type": "forge:ore_dict",
       "ore": "plateBrass"
     },
-    {
-      "item": "minecraft:redstone_torch"
-    }
+    [
+      {
+        "type": "forge:ore_dict",
+        "ore": "torchRedstone"
+      },
+      {
+        "item": "minecraft:redstone_torch"
+      }
+    ]
   ],
   "result": {
     "item": "cogwork_bridge_crafts_additions:digital_adapter",
