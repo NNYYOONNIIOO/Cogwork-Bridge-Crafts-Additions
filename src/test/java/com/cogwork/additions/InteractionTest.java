@@ -4,10 +4,13 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import com.cogwork.cogworkbridge.content.contraptions.bearing.MechanicalBearingTileEntity.RotationMode;
 import com.cogwork.cogworkbridge.content.kinetics.config.KineticMachineConfig;
+import com.cogwork.cogworkbridge.registry.AllItems;
 import com.mojang.authlib.GameProfile;
 
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.inventory.EntityEquipmentSlot;
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.profiler.Profiler;
 import net.minecraft.tileentity.TileEntity;
@@ -131,6 +134,19 @@ class InteractionTest {
                         .5f,
                         .5f,
                         .5f);
+    }
+
+    @Test
+    void inspectionFollowsBridgeGogglesWhenEquippedAndRemoved() {
+        Player player = new Player(new TestWorld());
+        ItemStack goggles = new ItemStack(AllItems.GOGGLES);
+        player.setHeldItem(EnumHand.MAIN_HAND, goggles);
+        assertFalse(Inspection.enabled(player));
+        player.setHeldItem(EnumHand.MAIN_HAND, ItemStack.EMPTY);
+        player.setItemStackToSlot(EntityEquipmentSlot.HEAD, goggles);
+        assertTrue(Inspection.enabled(player));
+        player.setItemStackToSlot(EntityEquipmentSlot.HEAD, ItemStack.EMPTY);
+        assertFalse(Inspection.enabled(player));
     }
 
     @Test

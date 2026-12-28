@@ -4,8 +4,8 @@ import com.cogwork.cogworkbridge.registry.AllItems;
 
 import io.netty.buffer.ByteBuf;
 
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
-import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.math.*;
 import net.minecraftforge.energy.*;
@@ -25,6 +25,11 @@ public final class Inspection implements IMessage {
 
     public Inspection() {}
 
+    // Same predicate as the bridge HUD, including its optional equipment integrations.
+    static boolean enabled(EntityPlayer player) {
+        return AllItems.GOGGLES.isWornBy(player);
+    }
+
     @SubscribeEvent
     public static void observe(TickEvent.PlayerTickEvent e) {
         if (e.side != Side.SERVER
@@ -32,8 +37,7 @@ public final class Inspection implements IMessage {
                 || !(e.player instanceof EntityPlayerMP)
                 || e.player.ticksExisted % 8 != 0
                 || e.player.isSpectator()
-                || e.player.getItemStackFromSlot(EntityEquipmentSlot.HEAD).getItem()
-                        != AllItems.GOGGLES) return;
+                || !enabled(e.player)) return;
         EntityPlayerMP p = (EntityPlayerMP) e.player;
         Vec3d eye = p.getPositionEyes(1);
         RayTraceResult hit =

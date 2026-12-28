@@ -5,10 +5,10 @@
 ## Cogwork Bridge Forge
 
 - 文件名：`cogworkbridge-forge-0.1.0-alpha.jar`
-- 大小：5,511,235 字节
-- SHA-256：`E89119C01F16E890C6D192085430C1C66BD2DB121D69B360207EB14E64548313`
+- 大小：5,517,230 字节
+- SHA-256：`47FCD564F867E9E4744CB5C66EEE3070ADBB9BED3A25F731F95BCD528B67C86F`
 
-桥接器同版本名可能有不同构建。请优先用上面校验值对应的文件，可用 PowerShell 命令 `Get-FileHash -Algorithm SHA256 .\libs\cogworkbridge-forge-0.1.0-alpha.jar` 核对。Gradle 通过本地 flatDir 和 `fg.deobf` 使用该发行包，不会把它合并到本附属的 JAR 中。
+客户端和服务端均需提供 `GogglesItem.isWornBy` 的桥接器构建。护目镜佩戴判定由桥接器负责，Baubles / BaublesEX 为可选联动。桥接器同版本名可能有不同构建。请优先用上面校验值对应的文件，可用 PowerShell 命令 `Get-FileHash -Algorithm SHA256 .\libs\cogworkbridge-forge-0.1.0-alpha.jar` 核对。Gradle 通过本地 flatDir 和 `fg.deobf` 使用该发行包，不会把它合并到本附属的 JAR 中。
 
 ## CraftTweaker 2
 

@@ -2,6 +2,9 @@ package com.cogwork.additions;
 
 import static com.cogwork.additions.Additions.*;
 
+import com.cogwork.cogworkbridge.client.ContraptionInteractionClientEvents;
+import com.cogwork.cogworkbridge.client.InteractionHoverOverlay;
+import com.cogwork.cogworkbridge.client.KineticMachineConfigClientEvents;
 import com.cogwork.cogworkbridge.client.render.*;
 import com.cogwork.cogworkbridge.kinetic.KineticBlock;
 import com.cogwork.cogworkbridge.registry.AllBlocks;
@@ -76,11 +79,15 @@ public final class Client {
                 || mc.objectMouseOver == null
                 || mc.objectMouseOver.typeOfHit != RayTraceResult.Type.BLOCK
                 || !data.pos.equals(mc.objectMouseOver.getBlockPos())
-                || mc.player
-                                .getItemStackFromSlot(
-                                        net.minecraft.inventory.EntityEquipmentSlot.HEAD)
-                                .getItem()
-                        != com.cogwork.cogworkbridge.registry.AllItems.GOGGLES) return;
+                || !Inspection.enabled(mc.player)) return;
+        // Follow the bridge HUD's priority: configuration and interaction hints take precedence.
+        if (mc.playerController != null && ContraptionInteractionClientEvents.currentHit() != null
+                || !InteractionHoverOverlay.targetHint().isEmpty()
+                || KineticMachineConfigClientEvents.hasTargetHint(
+                        mc.world.getBlockState(data.pos),
+                        mc.world.getTileEntity(data.pos),
+                        data.pos,
+                        mc.objectMouseOver)) return;
         java.util.List<String> lines = new java.util.ArrayList<>();
         if (data.capacity > 0) lines.add("\u00a7b" + data.stored + " / " + data.capacity + " FE");
         if (data.rate != 0)

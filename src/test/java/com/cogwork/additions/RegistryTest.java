@@ -90,7 +90,22 @@ class RegistryTest {
         LogicTest.init();
         Additions.log = org.apache.logging.log4j.LogManager.getLogger("RegistryTest");
         AllBlocks.init();
-        AllItems.init();
+        // No FML discovery in JUnit. The bridge now asks Loader about Baubles during item init.
+        net.minecraftforge.fml.common.Loader loader =
+                net.minecraftforge.fml.common.Loader.instance();
+        try {
+            java.lang.reflect.Field mods = loader.getClass().getDeclaredField("namedMods");
+            mods.setAccessible(true);
+            Object previous = mods.get(loader);
+            if (previous == null) mods.set(loader, java.util.Collections.emptyMap());
+            try {
+                AllItems.init();
+            } finally {
+                mods.set(loader, previous);
+            }
+        } catch (ReflectiveOperationException ex) {
+            throw new AssertionError(ex);
+        }
         BlockFamily.onRegisterBlocks(
                 new RegistryEvent.Register<Block>(
                         new ResourceLocation("minecraft:blocks"), ForgeRegistries.BLOCKS));
