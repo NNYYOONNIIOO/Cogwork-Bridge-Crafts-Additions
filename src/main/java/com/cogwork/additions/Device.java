@@ -1,5 +1,6 @@
 package com.cogwork.additions;
 
+import com.cogwork.cogworkbridge.content.processing.AssemblyOperatorItemBlock;
 import com.cogwork.cogworkbridge.kinetic.KineticBlock;
 
 import net.minecraft.block.*;
@@ -205,7 +206,11 @@ class Device extends KineticBlock {
                 || kind == Kind.ELECTRIC_PUMP
                 || kind == Kind.DIGITAL_ADAPTER) {
             face = getPlacementFacing(e, !e.isSneaking());
-        } else if (kind == Kind.TESLA_COIL) face = e.isSneaking() ? f : f.getOpposite();
+        } else if (kind == Kind.TESLA_COIL) {
+            // FACE points away from the work area two blocks below a suspended coil.
+            if (AssemblyOperatorItemBlock.isRedirectedPlacement()) face = EnumFacing.UP;
+            else face = e.isSneaking() ? f : f.getOpposite();
+        }
         if (kind.horizontal() && (face.getAxis().isVertical() || kind == Kind.REDSTONE_RELAY))
             face = e.getHorizontalFacing();
         return getDefaultState().withProperty(FACE, face);

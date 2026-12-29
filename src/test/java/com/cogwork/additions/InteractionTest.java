@@ -4,6 +4,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import com.cogwork.cogworkbridge.content.contraptions.bearing.MechanicalBearingTileEntity.RotationMode;
 import com.cogwork.cogworkbridge.content.kinetics.config.KineticMachineConfig;
+import com.cogwork.cogworkbridge.content.logistics.belt.BeltTileEntity;
+import com.cogwork.cogworkbridge.registry.AllBlocks;
 import com.cogwork.cogworkbridge.registry.AllItems;
 import com.mojang.authlib.GameProfile;
 
@@ -14,6 +16,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.profiler.Profiler;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.EnumActionResult;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.EnumHand;
 import net.minecraft.util.math.BlockPos;
@@ -134,6 +137,83 @@ class InteractionTest {
                         .5f,
                         .5f,
                         .5f);
+    }
+
+    @Test
+    void coilPlacesTwoBlocksAboveProcessingSurfacesWithWorkingEndDown() {
+        BlockPos base = new BlockPos(0, 64, 0);
+        class PlacementWorld extends TestWorld {
+            IBlockState above = net.minecraft.init.Blocks.AIR.getDefaultState();
+
+            @Override
+            public boolean isBlockLoaded(BlockPos p) {
+                return true;
+            }
+
+            @Override
+            public IBlockState getBlockState(BlockPos p) {
+                if (base.equals(p)) return state;
+                return base.up(2).equals(p)
+                        ? above
+                        : net.minecraft.init.Blocks.AIR.getDefaultState();
+            }
+
+            @Override
+            public boolean mayPlace(
+                    net.minecraft.block.Block block,
+                    BlockPos p,
+                    boolean ignore,
+                    EnumFacing side,
+                    net.minecraft.entity.Entity entity) {
+                return base.up(2).equals(p);
+            }
+
+            @Override
+            public boolean setBlockState(BlockPos p, IBlockState s, int flags) {
+                assertEquals(base.up(2), p);
+                above = s;
+                return true;
+            }
+        }
+        PlacementWorld world = new PlacementWorld();
+        Player player = new Player(world);
+        EnumHand hand = EnumHand.MAIN_HAND;
+        ItemStack stack = new ItemStack(Additions.ITEMS.get(Kind.TESLA_COIL.key()), 2);
+        player.setHeldItem(hand, stack);
+        world.state = AllBlocks.DEPOT.getDefaultState();
+        assertEquals(
+                EnumActionResult.PASS,
+                stack.getItem()
+                        .onItemUseFirst(player, world, base, EnumFacing.EAST, .5f, 1, .5f, hand));
+        assertEquals(
+                EnumActionResult.SUCCESS,
+                stack.getItem()
+                        .onItemUseFirst(player, world, base, EnumFacing.UP, .5f, 1, .5f, hand));
+        assertSame(Additions.BLOCKS.get(Kind.TESLA_COIL.key()), world.above.getBlock());
+        assertEquals(EnumFacing.UP, world.above.getValue(Device.FACE));
+        assertEquals(1, stack.getCount());
+        assertEquals(
+                EnumActionResult.FAIL,
+                stack.getItem()
+                        .onItemUseFirst(player, world, base, EnumFacing.UP, .5f, 1, .5f, hand));
+        assertEquals(1, stack.getCount());
+        world.above = net.minecraft.init.Blocks.AIR.getDefaultState();
+        world.state = AllBlocks.BELT.getDefaultState();
+        BeltTileEntity belt = new BeltTileEntity();
+        world.tile = belt;
+        belt.initialize(base, new BlockPos(0, 1, 1), 0, 3, true);
+        assertEquals(
+                EnumActionResult.PASS,
+                stack.getItem()
+                        .onItemUseFirst(player, world, base, EnumFacing.UP, .5f, 1, .5f, hand));
+        belt.initialize(base, new BlockPos(0, 0, 1), 0, 3, true);
+        player.capabilities.isCreativeMode = true;
+        player.setSneaking(true);
+        assertEquals(
+                EnumActionResult.SUCCESS,
+                stack.getItem().onItemUse(player, world, base, hand, EnumFacing.UP, .5f, 1, .5f));
+        assertEquals(EnumFacing.UP, world.above.getValue(Device.FACE));
+        assertEquals(1, stack.getCount());
     }
 
     @Test

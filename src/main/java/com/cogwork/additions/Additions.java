@@ -1,5 +1,7 @@
 package com.cogwork.additions;
 
+import com.cogwork.cogworkbridge.content.processing.AssemblyOperatorItemBlock;
+
 import net.minecraft.block.Block;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.Item;
@@ -129,18 +131,20 @@ public final class Additions {
         Liquids.registerBlocks(e.getRegistry());
     }
 
+    private static ItemBlock blockItem(String name, Block block) {
+        if (name.equals(Kind.TESLA_COIL.key())) return new AssemblyOperatorItemBlock(block);
+        if (!name.equals("biomass_pellet_block")) return new ItemBlock(block);
+        return new ItemBlock(block) {
+            @Override
+            public int getItemBurnTime(ItemStack stack) {
+                return 57600;
+            }
+        };
+    }
+
     @SubscribeEvent
     public static void items(RegistryEvent.Register<Item> e) {
-        BLOCKS.forEach(
-                (name, b) ->
-                        ITEMS.put(
-                                name,
-                                new ItemBlock(b) {
-                                    @Override
-                                    public int getItemBurnTime(ItemStack stack) {
-                                        return name.equals("biomass_pellet_block") ? 57600 : -1;
-                                    }
-                                }));
+        BLOCKS.forEach((name, b) -> ITEMS.put(name, blockItem(name, b)));
         for (String name :
                 ("diamond_grit biomass biomass_pellet electrum_ingot electrum_nugget electrum_sheet"
                      + " zinc_sheet copper_wire iron_wire gold_wire electrum_wire copper_rod"
